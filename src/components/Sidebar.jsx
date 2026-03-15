@@ -12,7 +12,7 @@ function Sidebar({ activePage, setActivePage, open, setOpen }) {
 
   const menu = [
     { id: "dashboard", name: "Dashboard", icon: faGauge },
-    { id: "complaints", name: "Complaints", icon: faClipboardList },
+    { id: "inventory", name: "Inventory", icon: faClipboardList },
   ];
 
   const handleLogout = () => {
@@ -43,11 +43,11 @@ function Sidebar({ activePage, setActivePage, open, setOpen }) {
 
         <div className="mb-7 flex flex-row gap-2 items-center">
           <img
-            src="/images/commuTrack.png"
+            src="/images/inventory-logo.png"
             className="w-10 h-10 rounded-full bg-white p-1"
             alt="CommuTrack Logo"
           />
-          <h2 className="text-lg font-semibold tracking-wide">CommuTrack</h2>
+          <h2 className="text-lg font-semibold tracking-wide">iMD</h2>
         </div>
 
         <nav className="flex flex-col gap-2 flex-1">

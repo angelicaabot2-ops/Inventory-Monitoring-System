@@ -10,10 +10,8 @@ function Navbar({ activePage, setSidebarOpen }) {
   return (
     <header className="relative flex items-center justify-between px-4 sm:px-6 py-3 sm:py-4 bg-[#4C1D95] text-white shadow-sm">
 
-      {/* LEFT SIDE */}
       <div className="flex items-center gap-3 min-w-0">
 
-        {/* HAMBURGER (MOBILE ONLY) */}
         <button
           onClick={() => setSidebarOpen(true)}
           className="md:hidden text-white"
@@ -21,14 +19,12 @@ function Navbar({ activePage, setSidebarOpen }) {
           <FontAwesomeIcon icon={faBars} className="text-lg" />
         </button>
 
-        {/* PAGE TITLE */}
         <h1 className="text-base sm:text-lg font-semibold capitalize truncate">
           {activePage}
         </h1>
 
       </div>
 
-      {/* NOTIFICATION */}
       <button
         onClick={() => setShowNotif(!showNotif)}
         className="relative flex items-center justify-center text-white hover:text-purple-200 transition"

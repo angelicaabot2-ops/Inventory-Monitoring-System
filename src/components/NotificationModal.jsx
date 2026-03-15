@@ -2,30 +2,30 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faTriangleExclamation,
   faCircleCheck,
-  faSpinner,
+  faBoxesStacked,
 } from "@fortawesome/free-solid-svg-icons";
 
 const notifications = [
   {
     id: 1,
-    title: "New Complaint Submitted",
-    message: "Juan Dela Cruz reported 'Broken Street Light'",
+    title: "Low Stock Alert",
+    message: "Cooking Oil stock is running low (5 left)",
     time: "2 minutes ago",
-    type: "pending",
+    type: "low",
   },
   {
     id: 2,
-    title: "Complaint Updated",
-    message: "Garbage Not Collected is now In Progress",
-    time: "15 minutes ago",
-    type: "progress",
+    title: "Product Added",
+    message: "New product 'Rice 5kg' has been added to inventory",
+    time: "10 minutes ago",
+    type: "added",
   },
   {
     id: 3,
-    title: "Complaint Resolved",
-    message: "Road Damage has been resolved",
+    title: "Out of Stock",
+    message: "Milk Powder is currently out of stock",
     time: "1 hour ago",
-    type: "resolved",
+    type: "out",
   },
 ];
 
@@ -35,7 +35,7 @@ function NotificationModal({ setShow }) {
 
       <div className="px-5 py-4 border-b bg-gray-50">
         <h3 className="font-semibold text-gray-700">
-          Notifications
+          Inventory Notifications
         </h3>
       </div>
 
@@ -51,19 +51,19 @@ function NotificationModal({ setShow }) {
             <div
               className={`mt-1 w-8 h-8 flex items-center justify-center rounded-full
               ${
-                n.type === "pending"
+                n.type === "low"
                   ? "bg-yellow-100 text-yellow-600"
-                  : n.type === "progress"
+                  : n.type === "added"
                   ? "bg-blue-100 text-blue-600"
-                  : "bg-green-100 text-green-600"
+                  : "bg-red-100 text-red-600"
               }`}
             >
               <FontAwesomeIcon
                 icon={
-                  n.type === "pending"
+                  n.type === "low"
                     ? faTriangleExclamation
-                    : n.type === "progress"
-                    ? faSpinner
+                    : n.type === "added"
+                    ? faBoxesStacked
                     : faCircleCheck
                 }
               />

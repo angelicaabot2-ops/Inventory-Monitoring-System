@@ -2,51 +2,52 @@ import { useState, useEffect } from "react";
 import Navbar from "./components/Navbar";
 import Sidebar from "./components/Sidebar";
 import Dashboard from "./components/Dashboard";
-import ComplaintsPage from "./components/ComplaintsPage";
+import InventoryPage from "./components/InventoryPage";
 import LandingPage from "./components/LandingPage";
 
-const residents = [
-  "Juan Dela Cruz",
-  "Maria Santos",
-  "Pedro Reyes",
-  "Ana Cruz",
-  "Mark Lopez",
-  "Jose Garcia",
-];
+/* SAMPLE PRODUCT DATA */
 
-const statuses = ["Pending", "In Progress", "Resolved"];
-const priorities = ["Low", "Medium", "High"];
+const productNames = [
+  "Rice 5kg",
+  "Cooking Oil",
+  "Sugar 1kg",
+  "Instant Noodles",
+  "Canned Sardines",
+  "Coffee",
+  "Milk Powder",
+  "Biscuits",
+];
 
 const categories = [
-  "Street Light Repair",
-  "Waste Collection",
-  "Drainage Problem",
-  "Noise Complaint",
-  "Road Issue",
+  "Food",
+  "Beverage",
+  "Canned Goods",
+  "Snacks",
+  "Household",
 ];
 
-const generateComplaints = () => {
+const generateProducts = () => {
+
   const data = [];
 
   for (let i = 1; i <= 50; i++) {
+
     data.push({
       id: i,
-      resident: residents[Math.floor(Math.random() * residents.length)],
+      name: productNames[Math.floor(Math.random() * productNames.length)],
       category: categories[Math.floor(Math.random() * categories.length)],
-      location: "Purok " + (Math.floor(Math.random() * 5) + 1),
-      priority: priorities[Math.floor(Math.random() * priorities.length)],
-      status: statuses[Math.floor(Math.random() * statuses.length)],
-      dateReported: "2026-03-" + (Math.floor(Math.random() * 20) + 1),
-      description: "Sample complaint description.",
-      title: "Sample Complaint " + i,
+      price: (Math.random() * 200 + 10).toFixed(2),
+      quantity: Math.floor(Math.random() * 50),
     });
+
   }
 
   return data;
 };
 
 function App() {
-  const [complaints, setComplaints] = useState(generateComplaints());
+
+  const [products, setProducts] = useState(generateProducts());
 
   const [activePage, setActivePage] = useState(() => {
     return localStorage.getItem("activePage") || "landing";
@@ -58,11 +59,18 @@ function App() {
     localStorage.setItem("activePage", activePage);
   }, [activePage]);
 
+  const LOW_STOCK_LIMIT = 10;
+
+  /* DASHBOARD DATA */
+
   const dashboardData = {
-    total: complaints.length,
-    pending: complaints.filter((c) => c.status === "Pending").length,
-    inProgress: complaints.filter((c) => c.status === "In Progress").length,
-    resolved: complaints.filter((c) => c.status === "Resolved").length,
+    totalProducts: products.length,
+    lowStock: products.filter(p => p.quantity <= LOW_STOCK_LIMIT).length,
+    inStock: products.filter(p => p.quantity > LOW_STOCK_LIMIT).length,
+    totalValue: products.reduce(
+      (sum, p) => sum + p.price * p.quantity,
+      0
+    ).toFixed(2)
   };
 
   return (
@@ -72,7 +80,9 @@ function App() {
       )}
 
       {activePage !== "landing" && (
+
         <div className="flex h-screen overflow-hidden bg-gray-100">
+
           <Sidebar
             activePage={activePage}
             setActivePage={setActivePage}
@@ -81,31 +91,39 @@ function App() {
           />
 
           <div className="flex-1 flex flex-col h-screen overflow-hidden md:ml-0">
+
             <Navbar
               activePage={activePage}
               setSidebarOpen={setSidebarOpen}
             />
 
             <main className="flex-1 overflow-y-auto overflow-x-hidden">
+
+              {/* DASHBOARD */}
               {activePage === "dashboard" && (
                 <Dashboard
                   dashboardData={dashboardData}
-                  complaints={complaints}
+                  products={products}
                   setActivePage={setActivePage}
                 />
               )}
 
-              {activePage === "complaints" && (
+              {/* INVENTORY */}
+              {activePage === "inventory" && (
                 <div className="p-6">
-                  <ComplaintsPage
-                    complaints={complaints}
-                    setComplaints={setComplaints}
+                  <InventoryPage
+                    products={products}
+                    setProducts={setProducts}
                   />
                 </div>
               )}
+
             </main>
+
           </div>
+
         </div>
+
       )}
     </>
   );
