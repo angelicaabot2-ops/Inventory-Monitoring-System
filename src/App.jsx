@@ -1,9 +1,9 @@
-import { useState, useEffect } from "react"
-import Navbar from "./components/Navbar"
-import Sidebar from "./components/Sidebar"
-import Dashboard from "./components/Dashboard"
-import ComplaintsPage from "./components/ComplaintsPage"
-import LandingPage from "./components/LandingPage"
+import { useState, useEffect } from "react";
+import Navbar from "./components/Navbar";
+import Sidebar from "./components/Sidebar";
+import Dashboard from "./components/Dashboard";
+import ComplaintsPage from "./components/ComplaintsPage";
+import LandingPage from "./components/LandingPage";
 
 const residents = [
   "Juan Dela Cruz",
@@ -12,10 +12,10 @@ const residents = [
   "Ana Cruz",
   "Mark Lopez",
   "Jose Garcia",
-]
+];
 
-const statuses = ["Pending", "In Progress", "Resolved"]
-const priorities = ["Low", "Medium", "High"]
+const statuses = ["Pending", "In Progress", "Resolved"];
+const priorities = ["Low", "Medium", "High"];
 
 const categories = [
   "Street Light Repair",
@@ -23,10 +23,10 @@ const categories = [
   "Drainage Problem",
   "Noise Complaint",
   "Road Issue",
-]
+];
 
 const generateComplaints = () => {
-  const data = []
+  const data = [];
 
   for (let i = 1; i <= 50; i++) {
     data.push({
@@ -38,49 +38,41 @@ const generateComplaints = () => {
       status: statuses[Math.floor(Math.random() * statuses.length)],
       dateReported: "2026-03-" + (Math.floor(Math.random() * 20) + 1),
       description: "Sample complaint description.",
-    })
+      title: "Sample Complaint " + i,
+    });
   }
 
-  return data
-}
+  return data;
+};
 
 function App() {
+  const [complaints, setComplaints] = useState(generateComplaints());
 
-  const [complaints, setComplaints] = useState(generateComplaints())
-
-  // Load saved page
   const [activePage, setActivePage] = useState(() => {
-    return localStorage.getItem("activePage") || "landing"
-  })
+    return localStorage.getItem("activePage") || "landing";
+  });
 
-  const [sidebarOpen, setSidebarOpen] = useState(false)
+  const [sidebarOpen, setSidebarOpen] = useState(false);
 
-  // Save page when it changes
   useEffect(() => {
-    localStorage.setItem("activePage", activePage)
-  }, [activePage])
-
+    localStorage.setItem("activePage", activePage);
+  }, [activePage]);
 
   const dashboardData = {
     total: complaints.length,
     pending: complaints.filter((c) => c.status === "Pending").length,
     inProgress: complaints.filter((c) => c.status === "In Progress").length,
     resolved: complaints.filter((c) => c.status === "Resolved").length,
-  }
+  };
 
   return (
     <>
-
-      {/* LANDING PAGE */}
       {activePage === "landing" && (
         <LandingPage setActivePage={setActivePage} />
       )}
 
-      {/* SYSTEM */}
       {activePage !== "landing" && (
-
-        <div className="flex min-h-screen bg-gray-100">
-
+        <div className="flex h-screen overflow-hidden bg-gray-100">
           <Sidebar
             activePage={activePage}
             setActivePage={setActivePage}
@@ -88,38 +80,35 @@ function App() {
             setOpen={setSidebarOpen}
           />
 
-          <div className="flex-1 flex flex-col">
-
+          <div className="flex-1 flex flex-col h-screen overflow-hidden md:ml-0">
             <Navbar
               activePage={activePage}
               setSidebarOpen={setSidebarOpen}
             />
 
-            {activePage === "dashboard" && (
-              <Dashboard
-                dashboardData={dashboardData}
-                complaints={complaints}
-                setActivePage={setActivePage}
-              />
-            )}
-
-            {activePage === "complaints" && (
-              <main className="p-6">
-                <ComplaintsPage
+            <main className="flex-1 overflow-y-auto overflow-x-hidden">
+              {activePage === "dashboard" && (
+                <Dashboard
+                  dashboardData={dashboardData}
                   complaints={complaints}
-                  setComplaints={setComplaints}
+                  setActivePage={setActivePage}
                 />
-              </main>
-            )}
+              )}
 
+              {activePage === "complaints" && (
+                <div className="p-6">
+                  <ComplaintsPage
+                    complaints={complaints}
+                    setComplaints={setComplaints}
+                  />
+                </div>
+              )}
+            </main>
           </div>
-
         </div>
-
       )}
-
     </>
-  )
+  );
 }
 
-export default App
+export default App;
